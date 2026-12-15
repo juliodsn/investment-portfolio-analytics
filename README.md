@@ -33,6 +33,8 @@ The original notebook uses a fixed historical interval (2024-01-01 to 2025-01-02
 
 - `codigo.ipynb` — original exploratory analysis.
 - `carteira.txt` — input portfolio; use example or synthetic allocations.
+- `portfolio.py` — reusable, dependency-free validated return calculation.
+- `test_portfolio.py` — offline regression tests.
 
 ## 🚀 Run locally
 
@@ -43,11 +45,26 @@ python -m jupyter notebook codigo.ipynb
 
 Run the cells in order. Internet access is required for market data. Yahoo Finance availability and price conventions can change.
 
+## 🧪 Offline calculation and tests
+
+```python
+from portfolio import portfolio_performance
+
+result = portfolio_performance(
+    {"A": 75, "B": 25}, {"A": 100, "B": 100}, {"A": 120, "B": 80}
+)
+print(result["portfolio_return"])  # approximately 0.10
+```
+
+Run `python -m unittest -v` without network access or market data. The original notebook is preserved; integration with the new module is a future step.
+
 ## 🛣️ Roadmap
 
-- [ ] Extract reusable ingestion and calculation modules.
+- [x] Extract a reusable calculation module.
+- [ ] Extract a reusable market-data ingestion module and integrate the notebook.
 - [ ] Validate tickers, allocations and missing observations.
-- [ ] Add reproducible tests, configurable periods and benchmark selection.
+- [x] Add offline unit-test cases for portfolio calculations.
+- [ ] Add configurable periods and benchmark selection.
 - [ ] Persist prices and derived metrics in a local analytical store.
 - [ ] Build a dashboard for portfolio performance and risk.
 
